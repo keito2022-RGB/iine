@@ -1,0 +1,27 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "knoiren-wisp",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // The account that holds the mathclass.uk zone.
+  "account_id": "ce322d99993676efbad8d276da447f55",
+
+  // The relay answers at wisp.<domain>, a sibling of the site itself. The
+  // browser already loaded the page from the same registrable domain, so a
+  // network that blocks the public relay's name still resolves this one.
+  // (A route on the site hostname is the alternative, and is what the page
+  // checks first; it needs no DNS record of its own.)
+  "routes": [
+    { "pattern": "wisp.mathclass.uk", "custom_domain": true }
+
+    // browse.benlaunches.icu lives in a different Cloudflare account. Deploy
+    // this Worker there too (wrangler login, then deploy) with its own custom
+    // domain: { "pattern": "wisp.benlaunches.icu", "custom_domain": true }.
+  ],
+
+  // The public relay this one forwards to. Only Cloudflare dials it; the
+  // browser only ever sees wss://wisp.<domain>/.
+  "vars": {
+    "WISP_UPSTREAM": "https://anura.pro/"
+  }
+}
